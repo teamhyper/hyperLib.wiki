@@ -1,4 +1,6 @@
-This tutorial will guide you through the process of creating a new robot project in eclipse and setting it up to use hyperLib.  I'm assuming you already have eclipse installed, along with the latest version of the WPILib plugin.
+This tutorial will guide you through the process of creating a new robot project in eclipse and setting it up to use hyperLib.  I'm assuming you already have eclipse installed, along with the latest version of the WPILib plugin.  The page looks long, but that's only because I've tried to add images for every little detail.  Really, there are only a few steps.
+
+Alternatively, you can download a [ready-made eclipse project](https://github.com/teamhyper/hyperLib/wiki/attachments/hello_hyperlib.zip), and edit from there.
 
 # Download hyperLib
 
