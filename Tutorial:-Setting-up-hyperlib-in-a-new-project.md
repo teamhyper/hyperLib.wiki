@@ -36,7 +36,7 @@ Create a new folder in your project called `lib`.
 
 ![](http://imgur.com/CCKsN8n.png)
 
-Now copy the two jars you downloaded into this folder.  An easy way to do this is to open the lib folder in your system's file explorer, by right-clicking on `lib` and selecting `Show in > `System Explorer`.
+Now copy the two jars you downloaded into this folder.  An easy way to do this is to open the lib folder in your system's file explorer, by right-clicking on `lib` and selecting `Show in > System Explorer`.
 
 ![](http://imgur.com/6og90OY.png)
 
