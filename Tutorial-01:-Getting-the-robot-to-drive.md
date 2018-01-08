@@ -133,7 +133,7 @@ public class Robot extends HYPERRobot {
 }
 ```
 
-# 4. Create a drive command
+## 4. Create a drive command
 
 Head back over to `DriveSubsystem.java`, and add the following
 wacky-looking method:
@@ -163,7 +163,7 @@ may have seen something like (made up code incoming):
 myButton.whenClicked(() -> { System.out.println("I've been clicked!"); });
 ```
 
-# 5. Set the drive command to run by default
+## 5. Set the drive command to run by default
 
 We're almost there!  We just need to set the drive command to always
 run.  Remember that `initDefaultCommand()` method that Eclipse
