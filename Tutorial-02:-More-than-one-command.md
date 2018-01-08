@@ -16,7 +16,7 @@ on it).
 ## 1. Create a stop command
 In `DriveSubsystem.java`, add the following method:
 
-```
+```java
 public Command stopCmd() {
     return QuickCommand.continuous(this, () -> {
         robotDrive.tankDrive(0, 0);
@@ -25,8 +25,8 @@ public Command stopCmd() {
 ```
 
 ## 2. Change the default command to stop
-Again in DriveSubsystem.java, change the `initDefaultCommand` method:
-```
+Again in `DriveSubsystem.java`, change the `initDefaultCommand` method:
+```java
 protected void initDefaultCommand() {
     setDefaultCommand(stopCmd());
 }
@@ -36,10 +36,10 @@ At this point, you can run the code, and nothing should happen, even
 when you press the joysticks.  Progress!
 
 ## 3. Bind the drive command to a button
-In OIMap.java, add this entry to LeftJoystick (or whatever joystick
+In `OIMap.java`, add this entry to LeftJoystick (or whatever joystick
 you like):
 
-```
+```java
 public static class LeftDriver {
     @WhileHeld(1) public final Command drive = Robot.drive.driveCmd();
 }

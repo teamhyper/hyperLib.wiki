@@ -79,7 +79,7 @@ earlier is called `lifter` here.)
 ```java
 public static class RightDriver {
     @WhileHeld(1) public final Command lifterUp = Robot.lifter.upCmd();
-	@WhileHeld(2) public final Command lifterDown = Robot.lifter.downCmd();
+    @WhileHeld(2) public final Command lifterDown = Robot.lifter.downCmd();
 }
 ```
 
