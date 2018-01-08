@@ -23,18 +23,18 @@ example:
 ```
 while the robot is enabled:
     if the drive button is down:
-	    set the drive motors according to joysticks
-	else:
-	    stop the drive motors
-	
-	if the liftUp button is down:
-	    set the lifter to go up
-	else if the liftDown button is down:
-		set the lifter to go down
-	else:
-		stop the lifter
-	
-	... and so on, for every possible thing the robot might do ...
+        set the drive motors according to joysticks
+    else:
+        stop the drive motors
+    
+    if the liftUp button is down:
+        set the lifter to go up
+    else if the liftDown button is down:
+        set the lifter to go down
+    else:
+        stop the lifter
+    
+    ... and so on, for every possible thing the robot might do ...
 ```
 
 So far, our robot only does a few simple things, so this isn't
@@ -163,8 +163,8 @@ public static double BOTTOM = 100.0;
 
 public Command moveToLevel(double level) {
     return QuickCommand.continuous(this, () -> {
-	    // move lifter to level
-	});
+        // move lifter to level
+    });
 }
 ```
 
@@ -244,7 +244,8 @@ commands from simple ones.
   support the tote.  There were also sensors to detect if we had
   successfully latched onto a tote.  To operate, all the parts had to
   move in the right sequence, or we could possibly damage the robot.
-  Thus, the entire lifter was a single subsystem.
+  Thus, it was a good idea to make the entire lifter a single
+  subsystem.
 - In the same year, we had a container lifter (containers are
   different from totes!) that used suction cups.  There were two
   valves: one to create a vacuum, and another to seal it, once a
@@ -268,7 +269,7 @@ commands from simple ones.
   shooter itself was two sets of wheels, which we always wanted to
   sync to the same speed, so we kept those together.
 - In the 2017 game (Steamworks), we had another shooter, which
-  consisted of a wheel high speed wheel, as well as a feeder (the
+  consisted of a high speed wheel, as well as a feeder (the
   "flippidy-dippider") that would push balls into the shooter.  As you
   could guess, these were two seperate subsystems, to let us spin up
   the wheel without shooting.  Even though they were seperate
