@@ -192,7 +192,9 @@ be nice if unrelated parts of the robot could operate simultaneously.
 
 For our purposes, this is *definition* of a subsystem.  **A subsystem
 is the smallest collection of parts that it makes sense to operate
-independently**.
+independently**.  This is likely to differ from what mechanical calls
+a subsystem.  Usually, your subsystems will be much smaller.  A few
+examlpes from previous years are listed below.
 
 WPILib is designed so that commands can specify that they *require*
 one or more subsystems.  When a new command is scheduled, WPILib
@@ -216,8 +218,10 @@ have passed `this`.
 You should declare simple commands inside of their subsystems, and
 make more complicated commands out of simple ones (using
 `CommandBuilder`, something for another tutorial).  This way, you can
-declare the internals of a subsystem as `private`, and the only public
-methods return commands (or possibly read sensors).
+declare the internals of a subsystem as `private`, and return commands
+in `public` methods.  Then you know that at any given time, exactly
+one of the commands in that file will be running, and no other code
+will modify the subsystem.
 
 If your simplest command really cannot use just one subsystem,
 consider merging the subsystems together.  If you really want to run
@@ -227,3 +231,49 @@ both of these and have a really really good reason not to do either,
 subclass `Command` directly, and you can do whatever you want.  Call
 `requires()` in the constructor to specify which subsystems (if any)
 it requires.
+
+## Examples from previous years
+
+These examples hopefully help illustrate how important and useful it
+is to keep subsystems and commands small, and build more complex
+commands from simple ones.
+
+- In the 2015 game (Recycle Rush), our initial bot design had a very
+  complicated tote lifter, which had a moving plate, two latches
+  controlled by pistons, and then two additional pistons to help
+  support the tote.  There were also sensors to detect if we had
+  successfully latched onto a tote.  To operate, all the parts had to
+  move in the right sequence, or we could possibly damage the robot.
+  Thus, the entire lifter was a single subsystem.
+- In the same year, we had a container lifter (containers are
+  different from totes!) that used suction cups.  There were two
+  valves: one to create a vacuum, and another to seal it, once a
+  vacuum was established.  To hold a container, we had to toggle these
+  on and off, depending on the value of a sensor.  Meanwhile, the
+  operator needs to be able to move containers around.  We made the
+  mistake of putting these all on one subsystem, so we needed an ugly
+  hack written at competition time to get things to work right.  In
+  a [redesign](https://github.com/blucoat/reboot2015), we split it
+  into three subsystems: the lifter, the tilt control, and the vacuum
+  control.
+- In the 2016 game (Stronghold), we had a shooter that could
+  tilt up and down.  Learning from the previous year, we split this
+  into three subsystems as well: the tilt, the wheels, and the
+  trigger.  This way, we could hold a particular tilt using PID, and
+  spin the wheels up to a fixed speed with PID again, and when
+  everything was ready, we could fire the trigger, without
+  interrupting anything.  The trigger consisted of two servo motors,
+  one to hold the ball back, and the other to push.  Since these
+  always worked in tandem, they were kept together.  Similarly, the
+  shooter itself was two sets of wheels, which we always wanted to
+  sync to the same speed, so we kept those together.
+- In the 2017 game (Steamworks), we had another shooter, which
+  consisted of a wheel high speed wheel, as well as a feeder (the
+  "flippidy-dippider") that would push balls into the shooter.  As you
+  could guess, these were two seperate subsystems, to let us spin up
+  the wheel without shooting.  Even though they were seperate
+  subsystems, the command to feed balls would still periodically check
+  that the wheel was up to speed, and that the vision tracking was
+  on-target, so we wouldn't waste any balls if we knew we would miss.
+  Remember, a command in one subsystem can still access public methods
+  from other subsystems, in this case to read sensors.
