@@ -54,7 +54,7 @@ ports on the robot.
 In `RobotMap.java`, add the following code (adjusting for what you
 found in step 0, of course):
 
-```{java}
+```java
 public class Robot {
     public static class Drive {
         @Port(type = Type.PWM) public static final int LEFT_MOTOR = 0;
@@ -77,7 +77,7 @@ the habit of doing this frequently.
 
 Now head over to `OIMap.java`, and add the following code:
 
-```{java}
+```java
 public class OIMap {
     @MapJoystick(port = 0, role = Role.LEFT_DRIVER, type = Type.LOGITECH_2_AXIS)
     public static class LeftDriver {
@@ -101,7 +101,7 @@ drivetrain.  The exact class depends on the type of motors you're
 using.  Add a `RobotDrive` object as well.  For example, if I've got
 two VictorSP's:
 
-```{java}
+```java
 public class DriveSubsystem extends Subsystem {
     private VictorSP leftMotor = new VictorSP(RobotMap.Drive.LEFT_MOTOR);
     private VictorSP rightMotor = new VictorSP(RobotMap.Drive.RIGHT_MOTOR);
@@ -120,7 +120,7 @@ some of this for you.)
 We made a new class, but a class is no good without an instance of it
 somewhere.  Add a static instance to `Robot.java`:
 
-```{java}
+```java
 public class Robot extends HYPERRobot {
     public static DriveSubsystem drive;
 	
@@ -138,7 +138,7 @@ public class Robot extends HYPERRobot {
 Head back over to `DriveSubsystem.java`, and add the following
 wacky-looking method:
 
-```{java}
+```java
 public Command driveCmd() {
     return QuickCommand.continuous(this, () -> {
         robotDrive.tankDrive(Robot.oi.leftDriver(), Robot.oi.rightDriver());
@@ -159,7 +159,7 @@ This looks awkward, but is actually a pretty common pattern for us.
 If you've ever programmed something with a user interface before, you
 may have seen something like (made up code incoming):
 
-```{java}
+```java
 myButton.whenClicked(() -> { System.out.println("I've been clicked!"); });
 ```
 
@@ -169,7 +169,7 @@ We're almost there!  We just need to set the drive command to always
 run.  Remember that `initDefaultCommand()` method that Eclipse
 generated for us?  Let's fill that in:
 
-```{java}
+```java
 @Override
 protected void initDefaultCommand() {
     setDefaultCommand(driveCmd());
