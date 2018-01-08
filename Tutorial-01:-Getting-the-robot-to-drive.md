@@ -123,13 +123,13 @@ somewhere.  Add a static instance to `Robot.java`:
 ```java
 public class Robot extends HYPERRobot {
     public static DriveSubsystem drive;
-	
-	@Override
-	protected void initSubsystems() {
+
+    @Override
+    protected void initSubsystems() {
         drive = new DriveSubsystem();
     }
 	
-	// ... other stuff not shown ...
+    // ... other stuff not shown ...
 }
 ```
 
