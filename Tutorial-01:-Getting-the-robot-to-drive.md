@@ -56,10 +56,10 @@ found in step 0, of course):
 
 ```{java}
 public class Robot {
-	public static class Drive {
-		@Port(type = Type.PWM) public static final int LEFT_MOTOR = 0;
-		@Port(type = Type.PWM) public static final int RIGHT_MOTOR = 1;
-	}
+    public static class Drive {
+        @Port(type = Type.PWM) public static final int LEFT_MOTOR = 0;
+        @Port(type = Type.PWM) public static final int RIGHT_MOTOR = 1;
+    }
 }
 ```
 
@@ -79,13 +79,13 @@ Now head over to `OIMap.java`, and add the following code:
 
 ```{java}
 public class OIMap {
-	@MapJoystick(port = 0, role = Role.LEFT_DRIVER, type = Type.LOGITECH_2_AXIS)
+    @MapJoystick(port = 0, role = Role.LEFT_DRIVER, type = Type.LOGITECH_2_AXIS)
     public static class LeftDriver {
-	}
-	
-	@MapJoystick(port = 1, role = Role.RIGHT_DRIVER, type = Type.LOGITECH_2_AXIS)
-	public static class RightDriver {
-	}
+    }
+
+    @MapJoystick(port = 1, role = Role.RIGHT_DRIVER, type = Type.LOGITECH_2_AXIS)
+    public static class RightDriver {
+    }
 }
 ```
 
@@ -126,7 +126,7 @@ public class Robot extends HYPERRobot {
 	
 	@Override
 	protected void initSubsystems() {
-	    drive = new DriveSubsystem();
+        drive = new DriveSubsystem();
     }
 	
 	// ... other stuff not shown ...
