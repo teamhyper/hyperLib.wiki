@@ -85,7 +85,7 @@ public static class RightDriver {
 
 And that should be it!  While you test this, notice how you can
 start/stop driving, and move the lifter up/down/stopped, independent
-of eachother.  However, `upCmd` and `downCmd` should never run at the
+of each other.  However, `upCmd` and `downCmd` should never run at the
 same time, just how `driveCmd` and `stopCmd` didn't in the last
 tutorial.  Next, we'll look at how commands and subsystems work in
 more detail to see why this is, and how you can use it effectively.
