@@ -85,4 +85,4 @@ In the "old days" (2015 and before), this is exactly what we would do.
 For every command we wanted to code, we would define a new subclass of
 `Command`.  The problem is, you get stuff like this:
 
-![Too many commands!](https://github.com/teamhyper/hyperLib/wiki/attachments/too_many_command.png)
+![Too many commands!](https://github.com/teamhyper/hyperLib/wiki/attachments/too_many_commands.png)
