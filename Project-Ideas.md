@@ -35,6 +35,34 @@ Work on this project could procede as follows:
 6. If everything works well, show an adult, and we can merge your code
    into the master branch of hyperLib.
 
+# Do something useful with diagrams
+
+Right now, HYPERLib automatically generates diagrams for the OI and
+for wiring on every build.  We should be able to do something useful
+with this information, like putting it on a website that the whole
+team (or at least electrical/pit crew/drive team) knows about.  Of the
+two, I would say the OI Map is more interesting/important, since it
+changes more frequently, and because the technology involved in the
+solution would be more useful to learn.
+
+## Wiring Diagrams
+
+On every commit to master, an updated diagram should be uploaded to
+some website that pit crew and electrical know about.  This will
+probably be triggered via TravisCI.  Ask James or Chris about how to
+do this.  The most important part of this task is to communicate
+clearly with other parts of the team, so 
+
+## OI Map
+
+Develop a plugin for the dashboard that displays this info for
+drivers.  This would mean publishing data about how the controls are
+layed out over NetworkTables, and writing a plugin for the dashboard
+to take advantage of it.  This involves learning about how to work
+with the OI class (ask James!), how to work with NetworkTables (also
+ask James, or Google), and how to write a plugin for the dashboard
+(nobody's done it yet, but that's because nobody has tried).
+
 # Better Preferences System
 
 This is a more advanced project, that would probably involve working
