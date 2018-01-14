@@ -1,0 +1,3 @@
+On some Linux setups, shuffleboard (the new dashboard for 2018) crashes on startup.  If you run it from the command line with `java -jar shuffleboard.jar` then you should see a segfault.  If you click on it, it may just not start up and leave you confused.
+
+There is an issue about this [here](https://github.com/wpilibsuite/shuffleboard/issues/361).  Unfortunately the fix requires renaming code that some C++ teams use on their bot, so it will have to wait until next year.  In the meantime, I built a jar with the fix [here](https://github.com/teamhyper/hyperLib/wiki/attachments/shuffleboard.jar).  Message James on slack if you need an updated one.
