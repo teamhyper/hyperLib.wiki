@@ -10,6 +10,7 @@ on their bot, so it will have to wait until next year.  In the
 meantime, here are two jars with the fix:
 - [shuffleboard](https://github.com/teamhyper/hyperLib/wiki/attachments/shuffleboard.jar)
 - [OutlineViewer](https://github.com/teamhyper/hyperLib/wiki/attachments/OutlineViewer.jar)
+
 Just stick these in `~/wpilib/tools`, overwriting the existing ones
 (remember to set `chmod +x`) and everything should work as normal.
 Message @blucoat on slack if you need an updated one, or if you have
