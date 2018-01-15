@@ -57,4 +57,12 @@ Preferences.  Resize the new widget until it looks how you like.
 (You have no idea the Hell I went through to get these screenshots)
 
 Now you can modify the preferences in the table, and it should change
-the speed of the motors.
+the speed of the motors.  These preferences will be saved to the
+robot, so changes will persist between reboots and redeployments.
+
+The way we handle preferences is far from perfect.  The fact that
+there's a search bar now makes it a bit better, but there is still
+room for improvement.  Check out the [project
+ideas](https://github.com/teamhyper/hyperLib/wiki/Project-Ideas) for
+more info, and message @blucoat on Slack if you're interested in
+improving it.
