@@ -32,13 +32,13 @@ public class LifterSubsystem extends Subsystem {
     public Command upCmd() {
         return QuickCommand.continuous(this, () -> {
             liftMotor.set(upSpeed.get());
-        }
+        });
     }
     
     public Command downCmd() {
         return QuickCommand.continuous(this, () -> {
             liftMotor.set(downSpeed.get());
-        }
+        });
     }
     
     // ... and all the other stuff we had before ...
