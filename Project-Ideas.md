@@ -35,6 +35,21 @@ Work on this project could procede as follows:
 6. If everything works well, show an adult, and we can merge your code
    into the master branch of hyperLib.
 
+# Generic Vision
+
+So far, we've only used vision in 2017.  The code from then was
+intended to be at least somewhat modular, since there were two tasks
+that used vision.  The "generic" part of the code could take an image,
+and find green rectangles.  The user could then override a method
+which took a list of rectangles, and returned a custom result type.
+
+This is probably good in general.  One thing that needs to change is
+that many of the values that were constants need to be controlled
+either by getters/setters, or by preferences.  Also, some pipelines,
+like finding the largest target, or the one closest to the center,
+probably can be re-used every year.  As we use vision for a second
+year, we should get a better idea of how the requirements can vary.
+
 # Do something useful with diagrams
 
 Right now, HYPERLib automatically generates diagrams for the OI and
@@ -120,3 +135,81 @@ change in workflow (try using OutlineViewer!), or it could involve
 coding a plugin for the dashboard.  Having the knowledge of how to
 code a dashboard plugin would be very useful, even if it's not needed
 here.
+
+# Better Commandbuilder
+
+## Don't return commands, accept CommandBuilders
+
+In methods that take commands, such as if/for/while, accept instead a
+`Consumer<CommandBuilder>`.  Then we could write thins like:
+
+```java
+builder.if(() -> /* check some condition */,
+    (builder) -> {
+        builder.sequential(/* foo */);
+        builder.sequential(/* bar */);
+    });
+```
+
+I would also recommend doing this for `parallel()`.  This doesn't give
+us an immediate benefit, but it does make syntax a bit neater, and it
+sets us up for a few of the later things on this list.  For example,
+it means that if we have commands built out of sub-commands, which are
+in turn built out of sub-commands, we can know about this structure
+all at once.  Only at the very end is a "master command" created.
+
+## Improve semantics for parallel commands
+
+Currently, if you spawn a command in parallel, the entire group
+doesn't finish until all parallel commands finish.  Sometimes this is
+desired, and sometimes it is not.  In order to mitigate this, we have
+a `release()` command, which runs a "do-nothing" command on a given
+subsystem, to cancel the parallel command.  This is ugly and hack-ish,
+and breaks down in a few corner cases.
+
+Instead, I propose that we make two changes to how parallel commands
+work:
+
+1. Every parallel command is given a name/identifier.  A parallel
+   command can end one of two ways: `kill()` or `join()`.  Killing a
+   command ends it instantly, while joining to it waits for it to
+   finish.  CommandBuilder should *require* that every use of
+   `parallel()` has a corresponding `kill()` or `join()`.
+2. When a parallel command is spawned, it takes ownership of any
+   subsystems it requires.  It should be considered an error to use
+   this subsystem again before the command is ended with `kill()` or
+   `join()`.
+
+These changes ensure that commands always end at very predictable
+times.  Change #1 forces the programmer to think about when this
+happens.  Change #2 ensures that it doesn't happen at any other time.
+
+## Run the default command whenever possible
+
+From looking at WPILib, it appears that if a CommandGroup requires a
+subsystem, but is not using it at that moment, then no command is
+running on that subsystem.  However, it would seem more desireable to
+have the default command run during this time.  If we already track
+ownership of subsystems from the previous section, then it should be
+possible to detect this situation.  If we do, we can either inject the
+default command, or we can just issue a warning.
+
+## Command debugger
+
+Write a plugin for the dashboard that can print the entire graph of a
+command made from commandbuilder.  This means encoding this
+information into networktables somehow, and having `CommandBuilder`
+inject a command to send it when a new command starts.  To monitor the
+progress of commands, we can inject commands that update the state
+before/after all child commands.  If you want to get fancy, this
+should also let us set breakpoints (again, by injecting commands to
+wait where the breakpoints are).
+
+# Better autonomous chooser
+
+Too much stuff to write now.  I'll just say that probably this depends
+on better commands and better preferences, so we should prioritize
+those first.  See the conversation in Slack for more.
+
+This project would use lots of reflection, if that's the stuff you're
+into.
