@@ -41,16 +41,16 @@ used on their own are
   ```java
   public class MyLifter extends Subsystem {
       private SpeedController myMotor;
-	  /* ... */
-	  public Command forwardCmd() {
-	      return QuickCommand.continuous(this, () -> myMotor.set(1.0));
-	  }
-	  public Command reverseCmd() {
-	      return QuickCommand.continuous(this, () -> myMotor.set(-1.0));
-	  }
-	  public Command stopCmd() {
-	      return QuickCommand.continuous(this, () -> myMotor.set(0.0));
-	  }
+      /* ... */
+      public Command forwardCmd() {
+          return QuickCommand.continuous(this, () -> myMotor.set(1.0));
+      }
+      public Command reverseCmd() {
+          return QuickCommand.continuous(this, () -> myMotor.set(-1.0));
+      }
+      public Command stopCmd() {
+          return QuickCommand.continuous(this, () -> myMotor.set(0.0));
+      }
   }
   ```
   
@@ -95,29 +95,29 @@ several commands as instance variables, which are annotated either by
 `@WhenPressed`, `@WhenReleased`, or `@WhileHeld`.  For example:
 ```java
 public class OIMap {
-	@MapJoystick(port = 0, role = Role.LEFT_DRIVER_JOYSTICK, type = Type.LOGITEX_2_AXIS)
-	public static class LeftDriver {
-		// In this example, these functions return oneShot's which
-		// change the value of some boolean, and do NOT require any
-		// subsystem (so they don't interrupt driving).
-		// This has the effect of driving slow while button 1 is held.
-	    @WhenPressed(1) public final Command slowMode = Robot.driving.slowModeCmd();
-		@WhenReleased(1) public final Command fastMode = Robot.driving.fastModeCmd();
-	}
-	
-	@MapJoystick(port = 1, role = Role.RIGHT_DRIVER_JOYSTICK, type = Type.LOGITEX_2_AXIS)
-	public static class RightDriver {
-		// This joystick has not commands on its buttons, but we
-		// still want to declare it so that we can read its position
-		// for driving.
-	}
+    @MapJoystick(port = 0, role = Role.LEFT_DRIVER_JOYSTICK, type = Type.LOGITEX_2_AXIS)
+    public static class LeftDriver {
+        // In this example, these functions return oneShot's which
+        // change the value of some boolean, and do NOT require any
+        // subsystem (so they don't interrupt driving).
+        // This has the effect of driving slow while button 1 is held.
+        @WhenPressed(1) public final Command slowMode = Robot.driving.slowModeCmd();
+        @WhenReleased(1) public final Command fastMode = Robot.driving.fastModeCmd();
+    }
+    
+    @MapJoystick(port = 1, role = Role.RIGHT_DRIVER_JOYSTICK, type = Type.LOGITEX_2_AXIS)
+    public static class RightDriver {
+        // This joystick has not commands on its buttons, but we
+        // still want to declare it so that we can read its position
+        // for driving.
+    }
 
     @MapJoystick(port = 2, role = Role.LEFT_OPERATOR_JOYSTICK, type = Type.LOGITECH_2_AXIS)
-	public static class LeftOperator {
-		@WhileHeld(1) public final Command liftUp = Robot.lifter.liftUpCmd();
-		@WhileHeld(2) public final Command liftDown = Robot.lifter.liftDownCmd();
-		@WhenPressed(3) public final Command shoot = Robot.shooter.shootCmd();
-	}
+    public static class LeftOperator {
+        @WhileHeld(1) public final Command liftUp = Robot.lifter.liftUpCmd();
+        @WhileHeld(2) public final Command liftDown = Robot.lifter.liftDownCmd();
+        @WhenPressed(3) public final Command shoot = Robot.shooter.shootCmd();
+    }
 }
 ```
 
@@ -131,19 +131,19 @@ reference subsystems and other parts of the robot code.  The
 ordering for you:
 ```java
 public class Robot extends HYPERRobot {
-	public static final OI oi;
-	
-	@Override
-	protected void initOI() {
-		oi = new OI(OIMap.class);
-	}
-	
+    public static final OI oi;
+    
     @Override
-	protected void initCommands() {
-		oi.initCommands();
-	}
-	
-	/* ... other overrides ... */
+    protected void initOI() {
+        oi = new OI(OIMap.class);
+    }
+    
+    @Override
+    protected void initCommands() {
+        oi.initCommands();
+    }
+    
+    /* ... other overrides ... */
 }
 ```
 
