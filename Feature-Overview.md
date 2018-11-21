@@ -331,8 +331,8 @@ dashboard.  Then in `autonomousInit`, we need to read the chosen value
 and run it:
 ```java
 AutonomousStrategy strat = autoInfo.getSelection();
-String data = DriverStation.getGameSpecificData();
-AutonomousRoutine rtn = strat.getRoutineForScenario(data);
+String fmsData = DriverStation.getInstance().getGameSpecificMessage();
+AutonomousRoutine rtn = strat.getRoutineForScenario(fmsData);
 CommandBuilder builder = new CommandBuilder();
 rtn.build(builder);
 // autoCmd should be an instance variable, so you can cancel it when auto is done
