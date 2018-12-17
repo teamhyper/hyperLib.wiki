@@ -6,11 +6,11 @@ If you are new to robot programming, check out the tutorials on the sidebar.
 
 If you are familiar with coding for FRC but want to look up specific features of hyperLib, start with any of the following pages:
 
-- [Commands](Commands.md)
-- [Operator Interface](Operator-Interface.md)
-- [Robot Map](Robot-Map.md)
-- [Prefernces](Preferences.md)
-- [Autonomous](Autonomous.md)
+- [Commands](Commands)
+- [Operator Interface](Operator-Interface)
+- [Robot Map](Robot-Map)
+- [Prefernces](Preferences)
+- [Autonomous](Autonomous)
 
 For more specific details, check out [the javadocs](https://teamhyper.github.io/hyperLib/doc/release/v0.4.0-2018-compat/)
 
