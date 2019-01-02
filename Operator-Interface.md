@@ -14,6 +14,19 @@ several commands as instance variables, which are annotated either by
 ```java
 public class OIMap {
     @MapJoystick(port = 0,
+                 role = Role.LEFT_OPERATOR_JOYSTICK,
+                 type = Type.LOGITECH_2_AXIS)
+    public static class LeftOperator {
+        // This should be your default template for "typical" buttons.
+        // Everything MUST be public and SHOULD be final.
+        // You probably won't refer back to these fields in other parts of the
+        // code.  The name of the field will show up in joystick diagrams.
+        @WhileHeld(1) public final Command liftUp = Robot.lifter.liftUpCmd();
+        @WhileHeld(2) public final Command liftDown = Robot.lifter.liftDownCmd();
+        @WhenPressed(3) public final Command shoot = Robot.shooter.shootCmd();
+    }
+
+    @MapJoystick(port = 2,
                  role = Role.LEFT_DRIVER_JOYSTICK,
                  type = Type.LOGITECH_2_AXIS)
     public static class LeftDriver {
@@ -21,26 +34,20 @@ public class OIMap {
         // change the value of some boolean, and do NOT require any
         // subsystem (so they don't interrupt driving).
         // This has the effect of driving slow while button 1 is held.
+        // A @WhileHeld for slow mode with a default fast mode would also work,
+        // but this makes it easier to mix and match modes, like forwards/backwards,
+        // and is easy to change to having a "fast button" and "slow button".
         @WhenPressed(1) public final Command slowMode = Robot.driving.slowModeCmd();
         @WhenReleased(1) public final Command fastMode = Robot.driving.fastModeCmd();
     }
     
-    @MapJoystick(port = 1,
+    @MapJoystick(port = 3,
                  role = Role.RIGHT_DRIVER_JOYSTICK,
                  type = Type.LOGITECH_2_AXIS)
     public static class RightDriver {
-        // This joystick has not commands on its buttons, but we
+        // This joystick has no commands on its buttons, but we
         // still want to declare it so that we can read its position
         // for driving.
-    }
-
-    @MapJoystick(port = 2,
-                 role = Role.LEFT_OPERATOR_JOYSTICK,
-                 type = Type.LOGITECH_2_AXIS)
-    public static class LeftOperator {
-        @WhileHeld(1) public final Command liftUp = Robot.lifter.liftUpCmd();
-        @WhileHeld(2) public final Command liftDown = Robot.lifter.liftDownCmd();
-        @WhenPressed(3) public final Command shoot = Robot.shooter.shootCmd();
     }
 }
 ```
@@ -69,6 +76,19 @@ public class Robot extends HYPERRobot {
     
     /* ... other overrides ... */
 }
+```
+
+## Reading the Position of Joysticks
+To access the position of joysticks, use the appropriate getters in
+the [`OI`](https://teamhyper.github.io/hyperLib/doc/release/v0.4.0-2018-compat/org/hyperonline/hyperlib/oi/OI.html) class to get WPILib [`Joystick`](http://first.wpi.edu/FRC/roborio/release/docs/java/edu/wpi/first/wpilibj/Joystick.html) objects, which have methods to read
+the position of each axis.  Going with the above example,
+```java
+// Get a WPILib Joystick object
+Joystick js = Robot.oi.leftDriver();
+// Read coordinates
+double x = js.getX();
+double y = js.getY();
+// Use x and y to do something useful, like set motor speeds
 ```
 
 ## Validation and Diagrams
