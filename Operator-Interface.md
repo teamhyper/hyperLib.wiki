@@ -13,7 +13,9 @@ several commands as instance variables, which are annotated either by
 `@WhenPressed`, `@WhenReleased`, or `@WhileHeld`.  For example:
 ```java
 public class OIMap {
-    @MapJoystick(port = 0, role = Role.LEFT_DRIVER_JOYSTICK, type = Type.LOGITECH_2_AXIS)
+    @MapJoystick(port = 0,
+                 role = Role.LEFT_DRIVER_JOYSTICK,
+                 type = Type.LOGITECH_2_AXIS)
     public static class LeftDriver {
         // In this example, these functions return oneShot's which
         // change the value of some boolean, and do NOT require any
@@ -23,14 +25,18 @@ public class OIMap {
         @WhenReleased(1) public final Command fastMode = Robot.driving.fastModeCmd();
     }
     
-    @MapJoystick(port = 1, role = Role.RIGHT_DRIVER_JOYSTICK, type = Type.LOGITECH_2_AXIS)
+    @MapJoystick(port = 1,
+                 role = Role.RIGHT_DRIVER_JOYSTICK,
+                 type = Type.LOGITECH_2_AXIS)
     public static class RightDriver {
         // This joystick has not commands on its buttons, but we
         // still want to declare it so that we can read its position
         // for driving.
     }
 
-    @MapJoystick(port = 2, role = Role.LEFT_OPERATOR_JOYSTICK, type = Type.LOGITECH_2_AXIS)
+    @MapJoystick(port = 2,
+                 role = Role.LEFT_OPERATOR_JOYSTICK,
+                 type = Type.LOGITECH_2_AXIS)
     public static class LeftOperator {
         @WhileHeld(1) public final Command liftUp = Robot.lifter.liftUpCmd();
         @WhileHeld(2) public final Command liftDown = Robot.lifter.liftDownCmd();
