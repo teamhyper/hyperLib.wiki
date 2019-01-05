@@ -71,7 +71,7 @@ used on their own are
   Move a given PIDController to a set point.  Depending on the options
   passed, this either executes indefinitely, actively holding the set
   point, or it stops as soon as the set point is reached.  If you're
-  not sure which to use, you're first guess should be to hold
+  not sure which to use, your first guess should be to hold
   indefinitely.  If you want to do something after the PID is in
   place, you can always `waitFor` the setpoint to be reached in
   parallel.
