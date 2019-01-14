@@ -23,7 +23,7 @@ plugins {
     id 'edu.wpi.first.GradleRIO' version '2019.1.1'
 }
 
-def JAVA_MAIN_CLASS = 'org.hyperonline.hypercode2019.Robot'
+def JAVA_MAIN_CLASS = 'org.hyperonline.hypercode2019.Main'
 
 sourceCompatibility = 1.11
 
